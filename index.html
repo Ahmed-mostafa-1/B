@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قلب البيبي — رواية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f4c3b0;--ink:#23160f;--rose:#e0a0aa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Amiri',serif;color:#f6efe2;user-select:none}
+#bgc{position:fixed;inset:0;transition:background 2.4s}
+#cv{position:fixed;inset:0;pointer-events:none}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55))}
+/* title card */
+#card{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;transition:opacity 1.6s;pointer-events:none;z-index:5}
+#card.on{opacity:1}
+#card .no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;letter-spacing:6px;color:var(--gold);margin-bottom:14px}
+#card .ar{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:clamp(2.2rem,10vw,3.2rem);line-height:1.5;text-shadow:0 0 30px rgba(244,195,176,.3)}
+#card .en{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:rgba(246,239,226,.75);direction:ltr}
+#card .ln{height:20px;margin:16px 0 0;color:var(--gold);font-size:1.4rem;opacity:0;transition:opacity 2s .5s;letter-spacing:10px}
+#card.on .ln{opacity:1}
+/* paragraph */
+#para{position:fixed;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:70px 30px 90px;z-index:6;pointer-events:none}
+#para p{margin:0;max-width:410px;text-align:center;background:rgba(14,6,22,.34);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,214,200,.28);border-radius:34px 8px 34px 8px;padding:34px 26px 28px;position:relative;font-size:clamp(1.3rem,5.6vw,1.65rem);line-height:2.15;text-shadow:0 2px 24px rgba(0,0,0,.85)}
+#para p::before{content:'♡';position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:34px;height:30px;line-height:28px;font-size:1.2rem;background:#2a1530;border:1px solid rgba(255,214,200,.4);border-radius:50%;color:#f4c3b0}
+#para p span{opacity:0;transition:opacity 1.1s}
+#para p span.on{opacity:1}
+#para.fade{opacity:0;transition:opacity .9s}
+#para{transition:opacity .9s}
+#hud{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;z-index:8;font-family:'Reem Kufi',sans-serif;font-size:.78rem;letter-spacing:1.5px;color:rgba(246,239,226,.5);pointer-events:none}
+#hud b{display:block;margin-top:6px;font-weight:500;opacity:0;transition:opacity 1s}
+#hud b.on{opacity:1;animation:pu 2.4s infinite}
+@keyframes pu{50%{opacity:.35}}
+#bar{position:fixed;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.08);z-index:9}
+#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width 1.5s;margin-right:0;margin-left:auto;float:right}
+/* white page ch6 */
+#pageW{position:fixed;inset:0;z-index:7;background:#fbf6ea;color:var(--ink);opacity:0;pointer-events:none;transition:opacity 2.2s;overflow:hidden}
+#pageW.on{opacity:1;pointer-events:auto}
+#pageW::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.9),transparent 70%),repeating-linear-gradient(transparent 0 39px,rgba(140,100,60,.08) 39px 40px);pointer-events:none}
+#sheet{position:absolute;inset:0;overflow-y:auto;padding:70px 28px 70px;scroll-behavior:smooth}
+#sheet .in{max-width:440px;margin:0 auto}
+#sheet p{margin:0 0 22px;font-size:clamp(1.18rem,4.9vw,1.4rem);line-height:2.1;text-align:right;min-height:1em}
+#sheet p.me{font-family:'Aref Ruqaa',serif;font-size:1.6rem;color:#7a2f3b;text-align:center}
+#sheet p.en{direction:ltr;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:#6a2230;line-height:1.7}
+#sheet p.sign{text-align:center;font-family:'Aref Ruqaa',serif;font-size:1.9rem;color:#8a2a3b}
+.caret::after{content:'';display:inline-block;width:2px;height:1.1em;background:#7a2f3b;margin-right:2px;vertical-align:middle;animation:cb .8s steps(1) infinite}
+@keyframes cb{50%{opacity:0}}
+#tbc{text-align:center;margin:50px 0 20px;opacity:0;transition:opacity 3s}
+#tbc.on{opacity:1}
+#tbc .t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.3rem;color:#7a2f3b;direction:ltr}
+#tbc .t em{font-style:normal;animation:dt 1.6s infinite}
+#tbc .t em:nth-child(2){animation-delay:.25s}#tbc .t em:nth-child(3){animation-delay:.5s}
+@keyframes dt{0%,100%{opacity:.15}50%{opacity:1}}
+#tbc button{margin-top:24px;font-family:'Reem Kufi',sans-serif;font-size:.95rem;border:1px solid rgba(122,47,59,.5);background:rgba(122,47,59,.07);color:#7a2f3b;border-radius:30px;padding:10px 26px;cursor:pointer}
+/* start */
+#start{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 35%,#3a1a3f,#0d0613 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;transition:opacity 2s}
+#start.off{opacity:0;pointer-events:none}
+#start .e{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);letter-spacing:5px;font-size:1rem;opacity:0;animation:fi 2s .4s forwards}
+#start h1{font-family:'Aref Ruqaa',serif;font-size:clamp(2.6rem,13vw,3.8rem);margin:12px 0;line-height:1.5;opacity:0;animation:fi 2.4s 1.2s forwards;text-shadow:0 0 36px rgba(244,195,176,.35)}
+#start p{font-size:1.2rem;margin:0 0 30px;color:rgba(246,239,226,.72);line-height:1.9;opacity:0;animation:fi 2s 2.4s forwards}
+#start button{font-family:'Reem Kufi',sans-serif;font-size:1.05rem;border:1px solid rgba(244,195,176,.6);background:rgba(244,195,176,.08);color:var(--gold);border-radius:34px;padding:13px 38px;cursor:pointer;opacity:0;animation:fi 2s 3.4s forwards}
+@keyframes fi{to{opacity:1}}
+/* lock */
+#lock{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 25%,#3a1a3f,#0d0613 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:opacity 1.6s,transform 1.6s;color:var(--gold)}
+#lock.off{opacity:0;transform:scale(1.08);pointer-events:none}
+#lock .lk{width:62px;height:62px;margin-bottom:10px;filter:drop-shadow(0 0 16px rgba(244,195,176,.45))}
+#lock h2{font-family:'Aref Ruqaa',serif;font-size:2rem;margin:4px 0;font-weight:700}
+#lock p{margin:0 0 20px;font-size:1.1rem;opacity:.8}
+#pd{display:flex;gap:14px;margin-bottom:24px;direction:ltr}
+#pd i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(244,195,176,.7);transition:all .25s}
+#pd i.f{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#pd.bad i{border-color:#e07a86;background:#e07a86}
+#pd.bad{animation:sh .5s}
+@keyframes sh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+#kp{display:grid;grid-template-columns:repeat(3,68px);gap:14px;direction:ltr}
+#kp button{height:68px;border-radius:50%;border:1px solid rgba(244,195,176,.4);background:rgba(244,195,176,.07);color:var(--gold);font-family:'Reem Kufi',sans-serif;font-size:1.6rem;cursor:pointer}
+#kp button:active{background:rgba(244,195,176,.28)}
+#kp .z{grid-column:2}
+#msg{height:24px;margin-top:18px;font-size:1rem;color:#f0a0aa;opacity:0;transition:opacity .4s}
+#msg.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="lock"><svg class="lk" viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="30" rx="6" fill="none" stroke="#f4c3b0" stroke-width="3"/><path id="shk" d="M20 28 V20 a12 12 0 0 1 24 0 V28" fill="none" stroke="#f4c3b0" stroke-width="3" style="transition:transform .8s;transform-origin:44px 28px"/><circle cx="32" cy="43" r="4" fill="#f4c3b0"/></svg>
+<h2>رواية مقفولة</h2><p>اكتبي الرقم السري علشان تبدئي القراءة</p><div id="pd"><i></i><i></i><i></i><i></i></div><div id="kp"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="z" data-k="0">0</button><button data-k="x" style="font-size:1.2rem">⌫</button></div><div id="msg">الرقم مش صح… جرّبي تاني</div></div>
+<div id="bgc"></div><canvas id="cv"></canvas><div id="shade"></div><div id="bar"><i id="barI"></i></div>
+<div id="card"><div class="no" id="cno"></div><div class="ar" id="car"></div><div class="ln">❦</div><div class="en" id="cen"></div></div>
+<div id="para"><p id="pp"></p></div>
+<div id="pageW"><div id="sheet"><div class="in" id="sin"></div></div></div>
+<div id="hud"><span id="hc"></span><b id="ht">اضغطي لتكملي</b></div>
+<div id="start"><div class="e">A NOVEL</div><h1>قلب البيبي</h1><p>حكاية قلب لقى<br>أحب إنسانة عنده</p><button id="go">ابدئي القراءة</button></div>
+<script>
+const $=s=>document.querySelector(s);
+/* lock */
+(function(){let v='';const OK='2410';const dots=[...document.querySelectorAll('#pd i')],pd=$('#pd'),msg=$('#msg'),lk=$('#lock');
+ const draw=()=>dots.forEach((d,i)=>d.classList.toggle('f',i<v.length));
+ function press(k){if(lk.classList.contains('off'))return;msg.classList.remove('on');pd.classList.remove('bad');
+  if(k==='x'){v=v.slice(0,-1);draw();return}
+  if(v.length>=4)return;v+=k;draw();
+  if(v.length===4)setTimeout(()=>{if(v===OK){$('#shk').style.transform='translateY(-8px) rotate(-25deg)';setTimeout(()=>lk.classList.add('off'),700)}
+   else{pd.classList.add('bad');msg.classList.add('on');setTimeout(()=>{v='';draw();pd.classList.remove('bad')},650)}},180)}
+ document.querySelectorAll('#kp button').forEach(b=>b.onclick=()=>press(b.dataset.k));
+ addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('x')});
+})();
+/* ---- scene backgrounds ---- */
+const SC={
+ sea:{bg:'linear-gradient(180deg,#3b2150 0%,#b8566f 48%,#f6b98a 62%,#2a2447 62%,#14122a 100%)',kind:'spark',n:60,col:'255,226,190'},
+ lav:{bg:'linear-gradient(180deg,#2b2556 0%,#6a4f93 55%,#c79bb8 100%)',kind:'petal',n:28,col:'255,200,220'},
+ ocean:{bg:'linear-gradient(180deg,#041c2c 0%,#07424f 55%,#0b6a70 100%)',kind:'bubble',n:40,col:'170,255,240'},
+ plum:{bg:'radial-gradient(ellipse at 50% 80%,#5a1f4a 0%,#220b2c 55%,#07030e 100%)',kind:'fly',n:44,col:'255,230,140'},
+ champ:{bg:'linear-gradient(180deg,#56303a 0%,#a8606a 45%,#e9b79c 100%)',kind:'petal',n:30,col:'255,190,195'},
+ aurora:{bg:'linear-gradient(180deg,#020712 0%,#08213a 60%,#0e3a4e 100%)',kind:'star',n:120,col:'255,255,255',aur:true},
+ notes:{bg:'linear-gradient(180deg,#0f1b3d 0%,#2a3a72 60%,#6b6aa0 100%)',kind:'note',n:14,col:'255,245,225'},
+ lantern:{bg:'linear-gradient(180deg,#0a0716 0%,#2a1440 55%,#7a3a58 100%)',kind:'lant',n:22,col:'255,196,120'},
+ dawn:{bg:'linear-gradient(180deg,#5b2a52 0%,#e0708a 50%,#ffd6a0 100%)',kind:'heart',n:26,col:'255,150,170'},
+ white:{bg:'#fbf6ea',kind:'none',n:0,col:'0,0,0'}
+};
+const cv=$('#cv'),cx=cv.getContext('2d');let W,Hh,cur=SC.sea,PS=[];
+function rs(){W=cv.width=innerWidth;Hh=cv.height=innerHeight;init(cur)}
+function init(c){cur=c;PS=[];for(let i=0;i<c.n;i++)PS.push({x:Math.random()*W,y:Math.random()*Hh,s:Math.random()*.8+.5,v:.2+Math.random()*.6,p:Math.random()*6,r:Math.random()*6})}
+addEventListener('resize',rs);
+function heart(x,y,s){cx.beginPath();cx.moveTo(x,y+s*.35);cx.bezierCurveTo(x-s,y-s*.3,x-s*.5,y-s,x,y-s*.4);cx.bezierCurveTo(x+s*.5,y-s,x+s,y-s*.3,x,y+s*.35);cx.fill()}
+function frame(t){cx.clearRect(0,0,W,Hh);cx.shadowBlur=0;const c=cur,col=c.col;
+ if(c===SC.sea){const hy=Hh*.62;const g=cx.createRadialGradient(W/2,hy,0,W/2,hy,Hh*.35);g.addColorStop(0,'rgba(255,214,160,.9)');g.addColorStop(1,'rgba(255,214,160,0)');cx.fillStyle=g;cx.fillRect(0,0,W,Hh);cx.fillStyle='#ffe3b0';cx.beginPath();cx.arc(W/2,hy,34,Math.PI,0);cx.fill();
+  for(let i=0;i<14;i++){const y=hy+8+i*i*1.4;cx.strokeStyle=`rgba(255,220,180,${.5-i*.03})`;cx.lineWidth=1.3;cx.beginPath();for(let x=0;x<=W;x+=8)cx.lineTo(x,y+Math.sin(x/28+t/700+i)*2);cx.stroke()}}
+ if(c.aur){for(let k=0;k<3;k++){const g=cx.createLinearGradient(0,Hh*.12,0,Hh*.5);g.addColorStop(0,'rgba(120,255,200,0)');g.addColorStop(.5,k==1?'rgba(190,130,255,.28)':'rgba(120,255,200,.26)');g.addColorStop(1,'rgba(120,255,200,0)');cx.fillStyle=g;cx.beginPath();cx.moveTo(0,Hh*.5);for(let x=0;x<=W;x+=10)cx.lineTo(x,Hh*.22+k*28+Math.sin(x/90+t/1800+k*2)*30);cx.lineTo(W,Hh*.5);cx.closePath();cx.fill()}}
+ PS.forEach(q=>{const k=c.kind;
+  if(k==='spark'){cx.fillStyle=`rgba(${col},${.15+.7*Math.abs(Math.sin(t/700+q.p))})`;cx.fillRect(q.x,Hh*.62+((q.y*q.v)%(Hh*.36)),q.s*2,1.4)}
+  else if(k==='petal'){q.y+=q.v*.7;q.x+=Math.sin(t/900+q.p)*.6;q.r+=.02;if(q.y>Hh+20){q.y=-20;q.x=Math.random()*W}cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.fillStyle=`rgba(${col},.7)`;cx.beginPath();cx.ellipse(0,0,5*q.s+3,9*q.s+3,0,0,7);cx.fill();cx.restore()}
+  else if(k==='bubble'){q.y-=q.v*.7;q.x+=Math.sin(t/1200+q.p)*.4;if(q.y<-20){q.y=Hh+20;q.x=Math.random()*W}cx.strokeStyle=`rgba(${col},.45)`;cx.lineWidth=1.2;cx.beginPath();cx.arc(q.x,q.y,3+q.s*6,0,7);cx.stroke();cx.fillStyle=`rgba(${col},.18)`;cx.beginPath();cx.arc(q.x-2,q.y-2,1.5,0,7);cx.fill()}
+  else if(k==='fly'){q.x+=Math.cos(t/1500+q.p)*.6;q.y+=Math.sin(t/1100+q.p)*.5;const a=.3+.7*Math.abs(Math.sin(t/600+q.p));const g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,12);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,12,0,7);cx.fill()}
+  else if(k==='star'){cx.fillStyle=`rgba(255,255,255,${.2+.8*Math.abs(Math.sin(t/900*q.v+q.p))})`;cx.beginPath();cx.arc(q.x,q.y,q.s*1.1,0,7);cx.fill()}
+  else if(k==='note'){q.y-=q.v*.25;q.x+=Math.sin(t/2000+q.p)*.5;q.r+=.004;if(q.y<-30){q.y=Hh+30;q.x=Math.random()*W}cx.save();cx.translate(q.x,q.y);cx.rotate(Math.sin(q.r*5+q.p)*.5);cx.fillStyle=`rgba(${col},.55)`;cx.fillRect(-9,-12,18,24);cx.strokeStyle='rgba(120,70,60,.5)';cx.lineWidth=1;cx.beginPath();cx.moveTo(-5,-5);cx.lineTo(5,-5);cx.moveTo(-5,0);cx.lineTo(5,0);cx.moveTo(-5,5);cx.lineTo(2,5);cx.stroke();cx.restore()}
+  else if(k==='lant'){q.y-=q.v*.5;q.x+=Math.sin(t/1500+q.p)*.3;if(q.y<-30){q.y=Hh+30;q.x=Math.random()*W}const g=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,22);g.addColorStop(0,`rgba(${col},.55)`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(q.x,q.y,22,0,7);cx.fill();cx.fillStyle=`rgba(255,220,150,${.7+.3*Math.sin(t/300+q.p)})`;cx.fillRect(q.x-4,q.y-6,8,11)}
+  else if(k==='heart'){q.y-=q.v*.7;q.x+=Math.sin(t/1000+q.p)*.5;if(q.y<-20){q.y=Hh+20;q.x=Math.random()*W}cx.fillStyle=`rgba(${col},${.25+.4*Math.abs(Math.sin(t/900+q.p))})`;heart(q.x,q.y,5+q.s*7)}
+ });
+ requestAnimationFrame(frame)}
+rs();requestAnimationFrame(frame);
+function setBG(m){$('#bgc').style.background=SC[m].bg;init(SC[m])}
+
+/* ---- story ---- */
+const CH=[
+ {no:'الفصل الأول',ar:'صدفة لم تكن عادية',en:'It Started With a Feeling',bg:'sea',p:[
+  'في يوم من الأيام، كان فيه شاب عايش أيامه بشكل عادي، مش مستني حاجة معينة، ولا عارف إن فيه إحساس جديد مستنيه.',
+  'لحد ما ظهرت في حياته بنت اسمها قلب البيبي…',
+  'مكنش يعرف وقتها إن الاسم ده هيبقى من أحب الأسماء لقلبه، وإن فيه إنسانة ممكن بكلامها البسيط تخلي يومه أحلى من غير ما تقصد.']},
+ {no:'الفصل الثاني',ar:'هي مش شبه حد',en:'Something About Her',bg:'lav',p:[
+  'كان فيها حاجة صعب تتوصف…',
+  'يمكن حنيتها، يمكن ضحكتها، يمكن طريقتها في الكلام، أو يمكن كل التفاصيل الصغيرة اللي بتخليها هي.',
+  'ومع الوقت اكتشف إنه مش بس بيحب يتكلم معاها، ده بقى بيحب يعرف أخبارها، ويسمع حكاياتها، ويطمن عليها.',
+  'كان فيه إحساس بيكبر جواه من غير ما يحتاج تفسير.']},
+ {no:'الفصل الثالث',ar:'صوتها الهادي',en:'The Way She Speaks',bg:'ocean',p:[
+  'فيه ناس كلامهم بيعدّي، وفيه ناس كلامهم بيفضل.',
+  'وهي كانت من النوع التاني… كلمة منها كانت بتقدر تغيّر مزاج يوم كامل.',
+  'مش لأنها بتختار ألفاظ كبيرة، لكن لأن في كلامها دفا بيوصل للقلب قبل ما يوصل للودن.',
+  'وكان يسمعها وهو بيتمنى الوقت يمشي أبطأ شوية.']},
+ {no:'الفصل الرابع',ar:'اعتراف لم يُكتب بعد',en:'Words From the Heart',bg:'plum',p:[
+  'وفي ليلة هادية، قرر يكتب لها كلام كتير…',
+  'كتب إنه بيحب ضحكتها، وإن قلبها الحنين غالي عليه، وإن وجودها بيفرق معاه.',
+  'كتب إنه مش مستني منها تكون مثالية، ولا إنها تخبي تعبها علشانه.',
+  'هو بس نفسه تكون مبسوطة، وتفضل شايفة قيمة نفسها، وتعرف إن فيه حد بيحب تفاصيلها زي ما هي.']},
+ {no:'الفصل الخامس',ar:'تفاصيل صغيرة',en:'The Little Things',bg:'champ',p:[
+  'اكتشف إن الحب مش دايمًا حاجة كبيرة.',
+  'ساعات بيبقى في طريقتها وهي بتهتم، وفي سؤالها البسيط، وفي ابتسامة بتيجي في وقتها بالظبط.',
+  'تفاصيل صغيرة، بس هو كان بيحفظها واحدة واحدة… كأنها كنز.',
+  'وكل مرة كان يسأل نفسه: إزاي حد يقدر يبقى بالجمال ده من غير ما يحاول؟']},
+ {no:'الفصل السادس',ar:'لو كان الحب مكان',en:'If Love Had a Place',bg:'aurora',p:[
+  'تخيّلي لو الحب كان مكان…',
+  'كان هيختار مكان هادي، فيه سما مليانة نجوم، ونسمة هوا خفيفة، ومفيش فيه أي حاجة مستعجلة.',
+  'مكان تقدر فيه تكون على طبيعتها، تضحك من قلبها، تتكلم براحتها، وتسكت من غير ما تضطر تشرح سكوتها.',
+  'وكان نفسه يقولها: أتمنى تلاقي الراحة دي في كل يوم من أيامك.']},
+ {no:'الفصل السابع',ar:'رسالة عبر الليل',en:'A Letter Across the Night',bg:'notes',p:[
+  'في ليلة، حس إن الكلام اللي جواه أكبر من إنه يتقال.',
+  'فكتبه على ورقة صغيرة، وسابها تمشي مع الليل… كأنه بيقول للدنيا: وصّليها.',
+  'كان مكتوب فيها: «إنتِ الحاجة اللي قلبي اطمّن بيها.»',
+  'ومكتوب كمان: «لو عدّى الوقت كله، هفضل شايف فيكي أجمل ما فيه.»']},
+ {no:'الفصل الثامن',ar:'أمنية واحدة',en:'One Wish',bg:'lantern',p:[
+  'لو كان عنده أمنية واحدة يطلبها من الدنيا، مكنش هيطلب حاجة لنفسه…',
+  'كان هيتمنى إن قلب البيبي تفضل مبسوطة، وإن كل حلم جواها يلاقي طريقه للنور، وإن ربنا يبعد عنها كل وجع، ويعوض قلبها عن أي يوم صعب.',
+  'كان نفسه يشوفها ناجحة، فخورة بنفسها، وضحكتها عمرها ما تغيب.']},
+ {no:'الفصل التاسع',ar:'وعد صغير',en:'A Quiet Promise',bg:'dawn',p:[
+  'ومن غير ما حد يطلب منه… وعد نفسه وعد صغير.',
+  'وعد إنه يفرح لفرحتها، ويقف جنبها لما الدنيا تتعبها.',
+  'وعد إنه يفضل يدعيلها بالخير، حتى لو هي ما عرفتش.',
+  'وعد إن قلبها يفضل في أمان، في كل مكان يروحه.',
+  'ووعد أخير… إنه يحبها بهدوء، وبصدق، وبالطريقة اللي تليق بيها.']}
+];
+const LET=[
+ ['','وفي نهاية الحكاية، اكتشف إن أجمل حاجة مش إنه عرف يكتب كلام حلو…'],
+ ['','أجمل حاجة إن فيه إنسانة بقت تستاهل كل الكلام ده.'],
+ ['','وإنه مهما حاول يوصف مكانتها، هيفضل جواه كلام أكتر من اللي الورق يقدر يشيله.'],
+ ['','يا قلب البيبي، أنا مش عارف الأيام الجاية مخبية إيه، بس عارف إن فيه حاجات كتير حلوة بتمنّاها ليكي، وإنك هتفضلي غالية عندي.'],
+ ['','ولو رجعت بيا الأيام ألف مرة، كنت هختارك ألف مرة.'],
+ ['','ولو سألوني إيه أجمل حاجة حصلت في حياتي، هقول من غير تفكير: إنك دخلتي فيها.'],
+ ['','خليكي عارفة إنك مش بس بنت جميلة في حكاية… إنتِ الحكاية نفسها.'],
+ ['','ولو كان للحكاية دي عنوان تاني، فكان هيكون:'],
+ ['en','“A girl I never want to stop choosing in my favorite stories.”'],
+ ['me','بحبك يا قلب البيبي. ❤️'],
+ ['sign','أحمد']
+];
+const TOTALCH=10;let timers=[],ci=0,pi=0,tapFn=null,busy=false;
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+const clr=()=>{timers.forEach(clearTimeout);timers=[]};
+const card=$('#card'),para=$('#para'),pp=$('#pp'),ht=$('#ht');
+function prog(n){$('#barI').style.width=(n/TOTALCH*100)+'%';$('#hc').textContent=`الفصل ${n} من ${TOTALCH}`}
+function showChapter(i){clr();ci=i;pi=0;ht.classList.remove('on');setBG(CH[i].bg);prog(i+1);
+ $('#cno').textContent=CH[i].no;$('#car').textContent=CH[i].ar;$('#cen').textContent=CH[i].en;
+ para.classList.add('fade');tapFn=null;
+ later(()=>card.classList.add('on'),600);
+ later(()=>{card.classList.remove('on');later(()=>showPara(),1800)},4600)}
+function showPara(){const t=CH[ci].p[pi];para.classList.add('fade');ht.classList.remove('on');
+ later(()=>{
+  const words=t.split(' ');pp.innerHTML=words.map(w=>`<span>${w}</span>`).join(' ');
+  para.classList.remove('fade');
+  const sp=[...pp.querySelectorAll('span')];
+  sp.forEach((s,k)=>later(()=>s.classList.add('on'),200+k*170));
+  const full=200+sp.length*170+900;
+  later(()=>{ht.classList.add('on');tapFn=next},full);
+  later(()=>{if(tapFn===next)next()},full+2800+t.length*40);
+  tapFn=()=>{sp.forEach(s=>s.classList.add('on'));tapFn=next;ht.classList.add('on')};
+ },pi===0&&ci!==0?0:900)}
+function next(){clr();tapFn=null;pi++;
+ if(pi<CH[ci].p.length)showPara();
+ else{para.classList.add('fade');ht.classList.remove('on');
+  later(()=>ci+1<CH.length?showChapter(ci+1):finale(),1200)}}
+/* finale : white page, typed */
+function finale(){clr();prog(10);setBG('white');
+ card.classList.remove('on');para.classList.add('fade');
+ $('#hc').style.color='rgba(35,22,15,.45)';
+ $('#cno').textContent='الفصل العاشر';$('#car').textContent='أجمل حكاية لسه بتتكتب';$('#cen').textContent='Our Story Has More Pages';
+ later(()=>{$('#pageW').classList.add('on');startTyping()},1400)}
+let typeSkip=false;
+function startTyping(){const sin=$('#sin');sin.innerHTML=`<div style="text-align:center;margin:10px 0 40px"><div style="font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:5px;color:#a8782e;font-size:1.05rem">الفصل العاشر</div><div style="font-family:'Aref Ruqaa',serif;font-weight:700;font-size:2.3rem;color:#7a2f3b;line-height:1.5;margin-top:6px">أجمل حكاية لسه بتتكتب</div><div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:#6a5a4a;margin-top:6px">Our Story Has More Pages</div></div>`;
+ const sheet=$('#sheet');let li=0;typeSkip=false;
+ function line(){if(li>=LET.length){return endTbc()}
+  const [cls,txt]=LET[li++];const p=document.createElement('p');if(cls)p.className=cls;sin.appendChild(p);p.classList.add('caret');
+  let k=0;const sp=cls==='sign'||cls==='me'?55:34;
+  (function tick(){if(typeSkip){p.textContent=txt;p.classList.remove('caret');return line()}
+   k++;p.textContent=txt.slice(0,k);sheet.scrollTop=sheet.scrollHeight;
+   if(k<txt.length){const ch=txt[k-1];setTimeout(tick,/[.،…,:]/.test(ch)?sp*6:sp)}else{p.classList.remove('caret');setTimeout(line,900)}})()}
+ setTimeout(line,1200)}
+function endTbc(){const sin=$('#sin');const d=document.createElement('div');d.id='tbc';d.innerHTML=`<div class="t">To Be Continued<em>.</em><em>.</em><em>.</em></div><button id="again">↺ اقرئيها من الأول</button>`;sin.appendChild(d);
+ setTimeout(()=>{d.classList.add('on');$('#sheet').scrollTop=$('#sheet').scrollHeight},100);$('#again').onclick=()=>location.reload()}
+document.addEventListener('click',e=>{if(e.target.closest('button'))return;if($('#pageW').classList.contains('on')){typeSkip=true;return}if(tapFn)tapFn()});
+$('#go').onclick=()=>{$('#start').classList.add('off');setTimeout(()=>showChapter(0),1400)};
+</script>
+</body>
+</html>
